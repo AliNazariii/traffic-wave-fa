@@ -152,7 +152,7 @@ function updateFinding() {
     } else if (engine.time >= 1 && engine.speedDeviation < 0.01) {
       setText(finding, 'خودروها در این اجرا با سرعت‌های تقریباً برابر در حرکت‌اند.');
     } else {
-      setText(finding, 'آزمایش را اجرا کن و ببین بعد از ترمز، سرعت خودروهای پشت سر چطور تغییر می‌کند.');
+      setText(finding, 'آزمایش را اجرا کنید و تغییر سرعت خودروهای پشت سر را پس از ترمز ببینید.');
     }
     return;
   }
@@ -161,7 +161,7 @@ function updateFinding() {
   const cooled = engine.time - observation.lastSlowTime >= 3;
   const declining = engine.speedDeviation <= Math.max(0.025, observation.peakDeviation * 0.6);
   if (duration < 2) {
-    setText(finding, 'بعد از ترمز، به مسیر خودروهای پشت سر در نمودار نگاه کن.');
+    setText(finding, 'پس از ترمز، مسیر خودروهای پشت سر را در نمودار دنبال کنید.');
   } else if (duration >= 7 && cooled && declining) {
     setText(finding, 'اختلاف سرعت خودروها پس از ترمز کمتر شد و جریان دوباره به حرکت یکنواخت نزدیک شد.');
   } else if (observation.backwardSeen) {
@@ -169,7 +169,7 @@ function updateFinding() {
   } else if (cooled) {
     setText(finding, 'اختلاف سرعت خودروها کم است و حرکت آن‌ها به جریان یکنواخت نزدیک است.');
   } else {
-    setText(finding, 'بخش‌های پررنگ نمودار محل کندی را نشان می‌دهند. مسیر آن‌ها را دنبال کن.');
+    setText(finding, 'بخش‌های پررنگ نمودار محل کندی را نشان می‌دهند. مسیر آن‌ها را دنبال کنید.');
   }
 }
 
