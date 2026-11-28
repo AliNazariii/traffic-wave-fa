@@ -2,6 +2,8 @@
 
 Traffic Wave Lab (“Where did the traffic come from?”) is an interactive, right-to-left Persian simulation of stop-and-go traffic on a single-lane ring. Run the same one-second braking pulse in light and dense traffic, follow the marked car, and compare its forward motion with the developing slowdown on the space–time chart.
 
+[Open the Persian simulator](https://alinazariii.github.io/traffic-wave-fa/)
+
 ## Run locally
 
 Use Node.js 20 or later. There are no packages to install or build steps.
@@ -19,6 +21,8 @@ npm test
 ```
 
 The tests cover uniform equilibrium, the two preset responses, a backward-moving slowdown crossing the ring seam, repeatability, immediate braking, ballistic stopping, collision protection, and clock behavior at different refresh rates.
+
+To verify the browser experience, load the local or published URL in a fresh session at approximately 360, 768, and 1440 px. Start the dense experiment and check the brake marker at simulation time 5 s. Pause and resume, then trigger a manual brake. Switch to the light preset and back to dense, and change the sliders to confirm the chart restarts at zero. Verify keyboard focus, touch controls, reduced-motion idle startup, and a clean browser console and network log.
 
 ## Model and calibration
 
