@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f6fa">
+  <meta name="description" content="در یک آزمایش تعاملی ببینید چگونه یک ترمز کوتاه روی جادهٔ حلقه‌ای می‌تواند موج ترافیک بسازد.">
+  <title>ترافیک از کجا آمد؟ | آزمایشگاه ترافیک</title>
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
+  <link rel="preload" href="./fonts/vazirmatn.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="./styles.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#experiment">رفتن به آزمایش</a>
+  <header class="masthead">
+    <div class="page-width masthead-content">
+      <div class="wordmark">
+        <span class="wordmark-icon" aria-hidden="true"></span>
+        آزمایشگاه ترافیک
+      </div>
+      <nav aria-label="بخش‌های صفحه">
+        <a href="#space-time">نمودار</a>
+        <a href="#observation">توضیح آزمایش</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-width">
+    <div class="intro">
+      <h1>ترافیک از کجا آمد؟</h1>
+      <p>آزمایش را اجرا کنید و ببینید یک ترمز کوتاه در جادهٔ حلقه‌ای چگونه روی خودروهای پشت سر اثر می‌گذارد.</p>
+    </div>
+
+    <section class="experiment-layout" id="experiment" aria-label="شبیه‌ساز ترافیک">
+      <div class="card scene">
+        <div class="panel-heading scene-heading">
+          <div>
+            <h2 id="road-title">جادهٔ حلقه‌ای</h2>
+            <p class="panel-subtitle">نمای بالا از جادهٔ تک‌خطه</p>
+          </div>
+          <span id="road-status" class="road-status" data-state="ready">آمادهٔ اجرا</span>
+        </div>
+        <canvas id="road" class="road-canvas" role="img" aria-labelledby="road-title" aria-describedby="road-description">
+          نمای جادهٔ حلقه‌ای و موقعیت خودروها
+        </canvas>
+        <p class="sr-only" id="road-description">خودروها ساعت‌گرد حرکت می‌کنند. نشان ثابت کنار جاده محل صفر متر است. خودروی دورخط‌دار را دنبال کنید.</p>
+        <div class="scene-footer">
+          <div class="legend" aria-label="راهنمای جاده">
+            <span><i class="key key-tracked" aria-hidden="true"></i>خودروی نشانه‌دار</span>
+            <span><i class="key key-brake" aria-hidden="true"></i>خودروی در حال ترمز</span>
+          </div>
+          <dl class="runtime-stats">
+            <div>
+              <dt>زمان آزمایش</dt>
+              <dd><span id="stat-time" class="stat-value">۰٫۰</span> <span class="stat-unit">ثانیه</span></dd>
+            </div>
+            <div>
+              <dt>سرعت میانگین</dt>
+              <dd><span id="stat-speed" class="stat-value">۱۷٫۴</span> <span class="stat-unit">کیلومتر بر ساعت</span></dd>
+            </div>
+            <div>
+              <dt>تعداد خودرو</dt>
+              <dd id="stat-count" class="stat-value">۲۲</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="card settings" aria-labelledby="settings-title">
+        <div class="settings-title">
+          <h2 id="settings-title">کنترل آزمایش</h2>
+        </div>
+        <button class="primary" id="run-experiment" type="button" aria-describedby="run-note">
+          <span class="play-symbol" aria-hidden="true"></span>
+          <span>اجرای آزمایش</span>
+        </button>
+        <p class="control-note" id="run-note">آزمایش از ابتدا اجرا می‌شود و در ثانیهٔ ۵، خودروی نشانه‌دار یک ثانیه ترمز می‌کند.</p>
+
+        <fieldset class="presets">
+          <legend>تراکم اولیه</legend>
+          <div class="preset-options">
+            <button class="preset" id="preset-sparse" type="button" aria-pressed="false">
+              <span class="preset-name">خلوت</span>
+              <span class="preset-count">۸ خودرو</span>
+            </button>
+            <button class="preset" id="preset-dense" type="button" aria-pressed="true">
+              <span class="preset-name">پرتراکم</span>
+              <span class="preset-count">۲۲ خودرو</span>
+            </button>
+          </div>
+        </fieldset>
+
+        <div class="transport-controls">
+          <button id="toggle-play" type="button"><span class="button-label">شروع</span></button>
+          <button id="reset" type="button">از نو</button>
+          <button id="manual-brake" class="manual-brake" type="button" disabled>ترمز کوتاه</button>
+        </div>
+        <div class="playback-control">
+          <label for="playback">سرعت پخش</label>
+          <div class="select-wrap">
+            <select id="playback">
+              <option value=".5">۰٫۵ برابر</option>
+              <option value="1" selected>۱ برابر</option>
+              <option value="2">۲ برابر</option>
+              <option value="4">۴ برابر</option>
+            </select>
+          </div>
+        </div>
+
+        <fieldset class="parameters" aria-describedby="settings-note">
+          <legend>تنظیمات</legend>
+          <div class="parameter">
+            <div class="parameter-heading">
+              <label for="car-count">تعداد خودرو</label>
+              <output id="car-count-value" for="car-count" aria-hidden="true">۲۲</output>
+            </div>
+            <input type="range" id="car-count" min="6" max="26" step="1" value="22" dir="ltr" aria-valuetext="۲۲ خودرو">
+          </div>
+          <div class="parameter">
+            <div class="parameter-heading">
+              <label for="time-gap">فاصلهٔ زمانیِ مطلوب تا خودروی جلویی</label>
+              <output id="time-gap-value" for="time-gap" aria-hidden="true">۰٫۸۰</output>
+            </div>
+            <input type="range" id="time-gap" min=".55" max="1.4" step=".05" value=".8" dir="ltr" aria-valuetext="۰٫۸ ثانیه">
+          </div>
+          <p class="control-note" id="settings-note">تغییر تنظیمات، زمان و نمودار را از نو شروع می‌کند.</p>
+        </fieldset>
+      </div>
+    </section>
+
+    <section class="card chart-panel" id="space-time" aria-labelledby="chart-title">
+      <div class="panel-heading chart-heading">
+        <div>
+          <h2 id="chart-title">نمودار مکان‌ـ‌زمان</h2>
+          <p class="panel-subtitle" id="chart-description">هر خط مسیر یک خودروست. زمان از چپ به راست جلو می‌رود.</p>
+        </div>
+        <div class="legend chart-legend" aria-label="راهنمای نمودار">
+          <span><i class="key key-path" aria-hidden="true"></i>مسیر خودروها</span>
+          <span><i class="key key-chart-tracked" aria-hidden="true"></i>مسیر خودروی نشانه‌دار</span>
+          <span><i class="key key-slow" aria-hidden="true"></i>ناحیهٔ کندی</span>
+        </div>
+      </div>
+      <canvas id="chart" class="history-canvas" role="img" aria-labelledby="chart-title" aria-describedby="chart-description chart-note">
+        مدار حرکت خودروها بر حسب زمان و مکان روی حلقه
+      </canvas>
+      <p class="chart-note" id="chart-note">در نمودار، ۰ و ۲۳۰ متر همان نقطهٔ ثابت کنار جاده‌اند. وقتی خودرو از این نقطه می‌گذرد، خط مسیرش از سوی دیگر نمودار ادامه پیدا می‌کند.</p>
+    </section>
+
+    <section class="observation" id="observation" aria-labelledby="observation-title">
+      <div class="explanation">
+        <h2 id="observation-title">موج چگونه شکل می‌گیرد؟</h2>
+        <p>خودروها در جهت حرکت جاده پیش می‌روند. اگر یک خودرو ترمز کند، خودروی پشت سرش هم ممکن است سرعت کم کند. وقتی این اتفاق پشت سر هم تکرار شود، محل کندی در خلاف جهت حرکت خودروها جابه‌جا می‌شود. در جریان خلوت، فاصلهٔ بیشتر به خودروها فرصت می‌دهد اثر ترمز را جذب کنند.</p>
+        <a href="https://doi.org/10.1088/1367-2630/10/3/033001">مقالهٔ آزمایش واقعی جادهٔ حلقه‌ای (۲۰۰۸)</a>
+      </div>
+      <div class="finding">
+        <h3>نتیجهٔ اجرای فعلی</h3>
+        <p id="run-finding" aria-live="polite">آزمایش را اجرا کنید و مسیر خودروی نشانه‌دار را در جاده و نمودار دنبال کنید.</p>
+      </div>
+    </section>
+  </main>
+
+  <div class="sr-only" id="live-status" role="status" aria-atomic="true"></div>
+</body>
+</html>
